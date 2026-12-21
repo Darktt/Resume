@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="韌體工程師履歷" />
+  <meta name="color-scheme" content="light dark" />
+  <title>韌體工程師｜求職履歷</title>
+  <style>
+    :root { --bg:#CADCFC; --surface:rgba(255,255,255,.42); --surface-solid:#e8f1ff; --ink:#101827; --muted:#475569; --line:rgba(16,24,39,.18); --accent:rgb(197,160,89); --accent-dark:#80652b; --shadow:0 24px 70px rgba(42,71,117,.18); }
+    :root[data-theme="dark"] { --bg:#050505; --surface:#101010; --surface-solid:#151515; --ink:#f2f2ef; --muted:#adaeaa; --line:#30302f; --accent:rgb(197,160,89); --accent-dark:#e6c77f; --shadow:0 24px 70px rgba(0,0,0,.5); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-width:320px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.75; transition:background-color .25s,color .25s; }
+    a { color:var(--accent-dark); font-weight:700; text-decoration-color:var(--accent); text-underline-offset:3px; }
+    a:hover { color:var(--accent); }
+    .shell { width:min(1160px,calc(100% - 40px)); margin:0 auto; padding:30px 0 58px; }
+    .topbar { display:flex; justify-content:flex-end; margin-bottom:28px; }
+    .theme-toggle { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:999px; background:var(--surface); box-shadow:0 6px 18px rgba(0,0,0,.06); }
+    .theme-toggle button { border:0; border-radius:999px; padding:7px 12px; background:transparent; color:var(--muted); cursor:pointer; font:inherit; font-size:.83rem; }
+    .theme-toggle button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+    .resume { overflow:hidden; border:1px solid var(--line); border-radius:26px; background:var(--surface); box-shadow:var(--shadow); backdrop-filter:blur(10px); }
+    .hero { position:relative; padding:64px clamp(28px,7vw,84px) 55px; background:var(--surface-solid); overflow:hidden; }
+    .hero::after { content:""; position:absolute; width:390px; height:390px; right:-175px; top:-230px; border:42px solid var(--accent); border-radius:50%; opacity:.55; }
+    .eyebrow { position:relative; z-index:1; display:flex; align-items:center; gap:10px; margin:0 0 14px; color:var(--accent-dark); font-weight:800; letter-spacing:.08em; font-size:.82rem; }
+    .eyebrow::before { content:""; width:28px; height:2px; background:currentColor; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { position:relative; z-index:1; max-width:720px; margin-bottom:14px; font-size:clamp(2.1rem,5vw,4.3rem); line-height:1.12; letter-spacing:-.05em; }
+    .lead { position:relative; z-index:1; max-width:740px; margin:0; color:var(--muted); font-size:1.07rem; }
+    .highlight { color:var(--ink); font-weight:800; }
+    .layout { display:grid; grid-template-columns:minmax(240px,.75fr) minmax(0,1.5fr); }
+    aside { padding:43px 34px clamp(35px,5vw,64px); border-right:1px solid var(--line); }
+    main { padding:43px clamp(28px,5vw,64px) clamp(35px,5vw,64px); }
+    section + section { margin-top:46px; padding-top:45px; border-top:1px solid var(--line); }
+    h2 { display:flex; align-items:center; gap:10px; margin-bottom:18px; font-size:1.2rem; letter-spacing:.02em; }
+    h2::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px color-mix(in srgb, var(--accent) 17%, transparent); }
+    h3 { margin-bottom:7px; font-size:1.08rem; }
+    .skills { display:grid; gap:18px; margin:0; }
+    .skills div { padding-bottom:17px; border-bottom:1px solid var(--line); }
+    .skills div:last-child { border:0; padding:0; }
+    dt { margin-bottom:3px; color:var(--accent-dark); font-weight:800; }
+    dd { margin:0; color:var(--muted); font-size:.93rem; line-height:1.62; }
+    .note { padding:16px 18px; border-left:3px solid var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--muted); font-size:.95rem; }
+    .project { padding:23px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb, var(--surface-solid) 72%, transparent); }
+    .project + .project { margin-top:16px; }
+    .project p { margin-bottom:0; color:var(--muted); }
+    .links { display:flex; flex-wrap:wrap; gap:8px 16px; margin:0 0 13px; font-size:.9rem; }
+    .tag { display:inline-block; margin:0 4px 5px 0; padding:2px 9px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:.78rem; line-height:1.55; }
+    .work-list { display:grid; gap:0; border-top:1px solid var(--line); }
+    .job { display:grid; grid-template-columns:125px 1fr auto; gap:16px; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--line); }
+    .job time { color:var(--accent-dark); font-size:.87rem; font-variant-numeric:tabular-nums; }
+    .job strong { font-size:.96rem; }
+    .job span { color:var(--muted); font-size:.87rem; white-space:nowrap; }
+    .project-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .project-list a { display:block; min-height:100%; padding:15px; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb, var(--surface-solid) 58%, transparent); text-decoration:none; }
+    .project-list a:hover { border-color:var(--accent); }
+    .project-list small { display:block; margin-top:4px; color:var(--muted); font-weight:400; line-height:1.5; }
+    footer { padding:22px clamp(28px,7vw,84px); border-top:1px solid var(--line); color:var(--muted); font-size:.84rem; }
+    @media (max-width:760px) { .shell { width:min(100% - 24px,680px); padding-top:12px; } .topbar { margin-bottom:12px; } .resume { border-radius:18px; } .hero { padding:44px 25px 38px; } .layout { grid-template-columns:1fr; } aside { padding:34px 25px; border-right:0; border-bottom:1px solid var(--line); } main { padding:34px 25px; } .job { grid-template-columns:1fr; gap:2px; } .project-list { grid-template-columns:1fr; } }
+    @media print { .topbar { display:none; } .shell { width:100%; padding:0; } .resume { border:0; border-radius:0; box-shadow:none; } body { background:#fff; color:#111; } :root { --surface:#fff; --surface-solid:#f7f7f5; --ink:#111; --muted:#444; --line:#ccc; } a { color:#80652b; } }
+  @media print{.layout{display:block} aside,main,.hero{padding:10px} .project,.job{break-inside:avoid} h2{break-after:avoid} .skills{display:flex;flex-wrap:wrap} .skills div{padding:0;border:0} section+section{margin-top:12px;padding-top:12px}}</style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="顯示模式">
+      <div class="theme-toggle">
+        <button type="button" data-theme-choice="light" aria-pressed="false">亮色</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">夜間</button>
+        <button type="button" data-theme-choice="system" aria-pressed="true">系統</button>
+      </div>
+    </nav>
+    <article class="resume">
+      <header class="hero">
+        <p class="eyebrow">FIRMWARE ENGINEER / 求職履歷</p><h1>韌體工程師</h1><p class="lead">我從 iOS 應用程式開發接觸硬體整合，曾在 POS 專案測試並串接兩類印表機與刷卡機。我在個人專案 Pico-ePaper 中撰寫實作計畫，透過 AI 協作完成電子紙驅動。</p></header><div class="layout"><aside><section><h2>核心能力</h2><div class="skills"><div>電子紙驅動個人專案（Python、AI 協作）</div><div>印表機與刷卡機 SDK 測試</div><div>裝置與 iOS 應用程式整合</div><div>十多年 iOS 開發（Objective-C、Swift）</div><div>Git 版本控制與 Code Review</div></div></section><section><h2>求職方向</h2><p class="note">希望從周邊裝置測試、驅動整合與軟硬體問題排查切入，轉向嵌入式韌體開發。期望加入提供 AI 輔助開發工具的團隊。</p></section></aside><main><section><h2>代表經歷與作品</h2><div class="project"><h3>Pico-ePaper｜電子紙驅動</h3><a href="https://github.com/Darktt/Pico-ePaper">原始碼</a>　<a href="https://darktt.github.io/Pico-ePaper/">專案頁面</a>　<a href="https://github.com/Darktt/Pico-ePaper/blob/main/ProjectDetail.md">實作計畫</a>　<p>為個人電子紙專案撰寫實作計畫，將需求拆成可逐步完成的工作。由 AI 依計畫協助撰寫 Python 程式，我負責檢查結果、調整計畫並反覆修正，完成電子紙驅動專案。</p></div><div class="project"><h3>POS 先生｜周邊設備整合</h3><a href="https://itunes.apple.com/tw/app/pos-先生/id1354853556?mt=8">App Store</a>　<p>測試並串接發票印表機、貼紙印表機與刷卡機的 SDK。針對測試時發現的 SDK 功能缺口補上處理邏輯，讓同事在開發 POS 功能時更容易使用這些設備。</p></div><div class="project"><h3>Fluxo｜Mac 網路監控工具</h3><a href="https://github.com/Darktt/Fluxo">原始碼</a>　<a href="https://apps.apple.com/tw/app/fluxo-network-monitor/id6753338351?mt=12">Mac App Store</a>　<p>以 iPad 版的 MVC 與 UIKit 程式為起點，透過 AI 協作改寫為 macOS 應用程式。以 Swift Redux 管理狀態，使用 SwiftUI 呈現網路資訊，完成移植並上架 Mac App Store。</p></div></section><section><h2>工作經歷</h2><div class="work-list">
+              <div class="job"><time>2021/12–2026/08</time><strong>光子網絡科技有限公司</strong><span>前端工程師 · 高雄市</span></div>
+              <div class="job"><time>2021/07–2021/10</time><strong>鴻海集團－中央資訊處</strong><span>iOS 工程師 · 高雄市</span></div>
+              <div class="job"><time>2019/12–2021/07</time><strong>肚肚股份有限公司</strong><span>iOS 工程師 · 高雄市</span></div>
+              <div class="job"><time>2019/03–2019/11</time><strong>甫東科技有限公司</strong><span>iOS 工程師 · 高雄市</span></div>
+              <div class="job"><time>2014/07–2019/02</time><strong>即時互動有限公司</strong><span>iOS 工程師 · 高雄市</span></div>
+              <div class="job"><time>2013/12–2014/05</time><strong>物聯智慧股份有限公司</strong><span>iOS 工程師 · 台北市</span></div>
+              <div class="job"><time>2013/02–2013/11</time><strong>Qnap 威聯通科技股份有限公司</strong><span>iOS 工程師 · 台北市</span></div>
+            </div>
+            <p class="note" style="margin-top:18px">於光子網絡科技原先擔任 iOS 工程師，最後一年因產品重構，轉為 Vue + TypeScript 網頁前端開發，並使用公司提供的 AI 輔助工具。</p>
+          </section><section><h2>其他作品</h2><div class="project-list"><a href="https://www.dudooeat.com">肚肚 POS</a><a href="https://itunes.apple.com/tw/app/hinet-guang-bo/id1188562934?l=zh&mt=8">Hichannel iOS</a><a href="https://itunes.apple.com/tw/app/集保e存摺-epassbook-手機存摺/id1191681741?mt=8#">集保e存摺 1.0（Swift 2.3）</a><a href="https://itunes.apple.com/us/app/hao-shen-tuo-gao-xiong-shi/id1063917507?l=zh">好神托 2.0</a><a href="https://github.com/Darktt/HealthKit-Swift">HealthKit-Swift</a><a href="https://github.com/Darktt/ColorPicker/tree/SwiftVersion">ColorPicker（Objective-C 改寫為 Swift）</a></div></section></main></div><footer><a href="https://github.com/Darktt">GitHub · Darktt</a></footer>
+    </article>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-theme-choice]');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = choice => {
+      const theme = choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
+      root.dataset.theme = theme;
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice)));
+    };
+    const savedChoice = localStorage.getItem('resume-theme') || 'system';
+    applyTheme(savedChoice);
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const choice = button.dataset.themeChoice;
+      localStorage.setItem('resume-theme', choice);
+      applyTheme(choice);
+    }));
+    media.addEventListener('change', () => {
+      if ((localStorage.getItem('resume-theme') || 'system') === 'system') applyTheme('system');
+    });
+  </script>
+</body>
+</html>
